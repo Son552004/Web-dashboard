@@ -24,7 +24,7 @@ function App() {
   const handleRegister = async (e) => {
     e.preventDefault(); // Ngăn load lại trang
     try {
-      await axios.post('http://localhost:3000/api/register', {
+      await axios.post('https://server-rzzz.onrender.com/api/register', {
         username: username,
         password: password,
         fullName: registerName
@@ -42,7 +42,7 @@ function App() {
   const handleLogin = async (e) => {
     e.preventDefault();
     try {
-      const response = await axios.post('http://localhost:3000/api/login', { username, password });
+      const response = await axios.post('https://server-rzzz.onrender.com/api/login', { username, password });
       
       const userToken = response.data.token;
       const uid = response.data.userId;
@@ -83,7 +83,7 @@ function App() {
     const fetchData = async () => {
       try {
         // GỌI API THEO USER ID ĐỂ LẤY ĐÚNG DỮ LIỆU CỦA NGƯỜI NÀY
-        const response = await axios.get(`http://localhost:3000/api/data/${userId}?t=${new Date().getTime()}`);
+        const response = await axios.get(`https://server-rzzz.onrender.com/api/data/${userId}?t=${new Date().getTime()}`);
         setHealthData(response.data);
       } catch (error) {
         console.error("Lỗi lấy dữ liệu:", error);
